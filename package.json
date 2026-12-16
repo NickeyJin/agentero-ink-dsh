@@ -27,10 +27,10 @@
     }
   },
   "dependencies": {
-    "agentero-ink-dsh-host": "file:./vendor/agentero-ink-dsh-host-0.3.0-ink.8.tgz",
-    "agentero-ink-dsh-library": "file:./vendor/agentero-ink-dsh-library-0.3.0-ink.8.tgz",
-    "agentero-ink-dsh-notes": "file:./vendor/agentero-ink-dsh-notes-0.3.0-ink.8.tgz",
-    "agentero-ink-dsh-pdf": "file:./vendor/agentero-ink-dsh-pdf-0.3.0-ink.8.tgz"
+    "agentero-ink-dsh-host": "https://github.com/NickeyJin/agentero-ink-dsh/releases/download/v0.3.0-ink.8/agentero-ink-dsh-host-0.3.0-ink.8.tgz",
+    "agentero-ink-dsh-library": "https://github.com/NickeyJin/agentero-ink-dsh/releases/download/v0.3.0-ink.8/agentero-ink-dsh-library-0.3.0-ink.8.tgz",
+    "agentero-ink-dsh-notes": "https://github.com/NickeyJin/agentero-ink-dsh/releases/download/v0.3.0-ink.8/agentero-ink-dsh-notes-0.3.0-ink.8.tgz",
+    "agentero-ink-dsh-pdf": "https://github.com/NickeyJin/agentero-ink-dsh/releases/download/v0.3.0-ink.8/agentero-ink-dsh-pdf-0.3.0-ink.8.tgz"
   },
   "repository": {
     "type": "git",

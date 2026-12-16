@@ -8,7 +8,7 @@
 | --- | --- |
 | `package.json` | DSH bundle 元包清单：名称 `agentero-ink-dsh`、版本、`dsh.bundle.patch`、四个子包依赖 |
 | `cordis.patch.yml` | 向 DSH 插入 `agentero-ink-host / -library / -notes / -pdf` 四行，默认无个人路径 |
-| `vendor/*.tgz` | 四个子包的已构建包（host/library/notes/pdf），均已打上 `0.3.0-ink.8` 版本号 |
+| `vendor/*.tgz` | 四个子包的已构建包（host/library/notes/pdf），均已打上 `0.3.0-ink.8` 版本号；同时作为 GitHub Release 的附件上传。`package.json` 的四个依赖指向该 Release 的 HTTPS 下载地址（pnpm 安装 Git 仓库时**不会**按仓库目录解析相对的 `file:./vendor/...`，所以不能写相对 file 依赖） |
 | `locale/*.json`、`icon.svg` | 插件管理器显示的名称/简介/图标 |
 | `docs/` | 安装、设置、使用、排查与开发文档 |
 | `CHANGELOG.md`、`NOTICE.md` | 版本变化、上游来源与许可提示 |
@@ -49,10 +49,11 @@ node tools\pack-bundle.mjs             # 生成 dist\vendor\*.tgz 与 dist\agent
 2. 运行 `node tools/apply-identity.mjs` 与 `node scripts/build-all.mjs`，再运行 `node tools/pack-bundle.mjs` 得到四个 `vendor` 包。
 3. 新建/更新 `github-release/agentero-ink-dsh`：
    - `package.json`、`cordis.patch.yml`、`locale/`、`icon.svg`、`README.md`、文档；
-   - 覆盖 `vendor/` 为新的四个 `.tgz`，同步版本号和依赖里的文件名。
-4. 将分发版推送到本仓库 `main`；把源码分支（如 `ink`）推送到同一仓库作为源码参考。
-5. 在**全新隔离 profile / 另一台机器**里按 [INSTALL.md](INSTALL.md) 实际走一遍：添加 GitHub 地址 → 重启确认 → 设置 Vault/CLI → 打开 PDF → 手写/撤销/橡皮/数位板平移/导出 → 验证导出 PDF。
-6. 在 GitHub Releases 记录版本号、变更和验证摘要。
+   - 覆盖 `vendor/` 为新的四个 `.tgz`，同步版本号；把 `package.json` 中四个依赖的 URL 更新为新版本号。
+4. 将分发版推送到本仓库 `main`；为本次版本创建 GitHub Release（例如 tag `v0.3.0-ink.8`），并把四个 `vendor/*.tgz` 作为 Release 附件上传（URL 形如 `https://github.com/NickeyJin/agentero-ink-dsh/releases/download/v0.3.0-ink.8/<文件名>`）。**release 必须先于安装测试存在，否则依赖下载 404。**
+5. 把源码分支（如 `ink`）推送到同一仓库作为源码参考。
+6. 在**全新隔离 profile / 另一台机器**里按 [INSTALL.md](INSTALL.md) 实际走一遍：添加 GitHub 地址 → 重启确认 → 设置 Vault/CLI → 打开 PDF → 手写/撤销/橡皮/数位板平移/导出 → 验证导出 PDF。
+7. 在 GitHub Releases 记录版本号、变更和验证摘要。
 
 ## 本地隔离安装调试（不污染主桌面）
 
