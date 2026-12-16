@@ -1,51 +1,65 @@
 {
-  "name": "agentero-ink-dsh",
-  "version": "0.3.0-ink.8",
-  "description": "Agentero PDF Ink: handwriting, eraser, keyboard shortcuts and flattened annotated PDF export for DeepSeek Harness.",
-  "type": "module",
-  "engines": {
-    "node": ">=24.9.0",
-    "dsh": "^0.3.0-rc.2"
-  },
-  "exports": {
-    "./locale/*.json": "./locale/*.json",
-    "./icon": "./icon.svg"
-  },
-  "files": [
-    "cordis.patch.yml",
-    "vendor",
-    "locale",
-    "icon.svg",
-    "README.md",
-    "CHANGELOG.md",
-    "NOTICE.md",
-    "docs"
-  ],
-  "dsh": {
-    "bundle": {
-      "patch": "./cordis.patch.yml"
-    }
-  },
-  "dependencies": {
-    "agentero-ink-dsh-host": "https://github.com/NickeyJin/agentero-ink-dsh/releases/download/v0.3.0-ink.8/agentero-ink-dsh-host-0.3.0-ink.8.tgz",
-    "agentero-ink-dsh-library": "https://github.com/NickeyJin/agentero-ink-dsh/releases/download/v0.3.0-ink.8/agentero-ink-dsh-library-0.3.0-ink.8.tgz",
-    "agentero-ink-dsh-notes": "https://github.com/NickeyJin/agentero-ink-dsh/releases/download/v0.3.0-ink.8/agentero-ink-dsh-notes-0.3.0-ink.8.tgz",
-    "agentero-ink-dsh-pdf": "https://github.com/NickeyJin/agentero-ink-dsh/releases/download/v0.3.0-ink.8/agentero-ink-dsh-pdf-0.3.0-ink.8.tgz"
-  },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/NickeyJin/agentero-ink-dsh.git"
-  },
-  "homepage": "https://github.com/NickeyJin/agentero-ink-dsh#readme",
-  "bugs": {
-    "url": "https://github.com/NickeyJin/agentero-ink-dsh/issues"
-  },
-  "keywords": [
-    "deepseek-harness",
-    "dsh",
-    "agentero",
-    "pdf",
-    "handwriting",
-    "ink"
-  ]
+    "name":  "agentero-ink-dsh",
+    "version":  "0.3.0-ink.8",
+    "description":  "Agentero PDF Ink: handwriting, eraser, keyboard shortcuts and flattened annotated PDF export for DeepSeek Harness.",
+    "type":  "module",
+    "engines":  {
+                    "node":  "\u003e=24.9.0",
+                    "dsh":  "^0.3.0-rc.2"
+                },
+    "exports":  {
+                    "./locale/*.json":  "./locale/*.json",
+                    "./icon":  "./icon.svg"
+                },
+    "dsh":  {
+                "bundle":  {
+                               "patch":  "./cordis.patch.yml"
+                           }
+            },
+    "dependencies":  {
+                         "agentero-ink-dsh-host":  "0.3.0-ink.8",
+                         "agentero-ink-dsh-library":  "0.3.0-ink.8",
+                         "agentero-ink-dsh-notes":  "0.3.0-ink.8",
+                         "agentero-ink-dsh-pdf":  "0.3.0-ink.8",
+                         "@embedpdf/pdfium":  "2.14.4",
+                         "@pdf-lib/fontkit":  "^1.1.1",
+                         "fflate":  "^0.8.3",
+                         "jpeg-js":  "0.4.4",
+                         "mermaid":  "^11.4.1",
+                         "pdf-lib":  "1.17.1",
+                         "tar":  "^7.5.22",
+                         "yaml":  "^2.8.1"
+                     },
+    "repository":  {
+                       "type":  "git",
+                       "url":  "https://github.com/NickeyJin/agentero-ink-dsh.git"
+                   },
+    "homepage":  "https://github.com/NickeyJin/agentero-ink-dsh#readme",
+    "bugs":  {
+                 "url":  "https://github.com/NickeyJin/agentero-ink-dsh/issues"
+             },
+    "keywords":  [
+                     "deepseek-harness",
+                     "dsh",
+                     "agentero",
+                     "pdf",
+                     "handwriting",
+                     "ink"
+                 ],
+    "bundleDependencies":  [
+                               "agentero-ink-dsh-host",
+                               "agentero-ink-dsh-library",
+                               "agentero-ink-dsh-notes",
+                               "agentero-ink-dsh-pdf"
+                           ],
+    "files":  [
+                  "cordis.patch.yml",
+                  "locale",
+                  "icon.svg",
+                  "README.md",
+                  "CHANGELOG.md",
+                  "NOTICE.md",
+                  "docs",
+                  "vendor"
+              ]
 }

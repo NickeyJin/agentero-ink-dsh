@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Agentero PDF Ink host",
+    "description": "Host service for Agentero PDF Ink: ink storage, flattened annotated PDF export to Downloads, and Agentero CLI settings."
+  }
+}

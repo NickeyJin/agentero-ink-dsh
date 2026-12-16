@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Agentero PDF Ink · 宿主服务",
+    "description": "为手写 PDF 阅读器提供墨迹存储、带高亮与手写的扫描件式 PDF 导出，以及 Agentero CLI 设置。"
+  }
+}
