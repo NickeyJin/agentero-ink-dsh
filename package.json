@@ -1,0 +1,51 @@
+{
+  "name": "agentero-ink-dsh",
+  "version": "0.3.0-ink.8",
+  "description": "Agentero PDF Ink: handwriting, eraser, keyboard shortcuts and flattened annotated PDF export for DeepSeek Harness.",
+  "type": "module",
+  "engines": {
+    "node": ">=24.9.0",
+    "dsh": "^0.3.0-rc.2"
+  },
+  "exports": {
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "cordis.patch.yml",
+    "vendor",
+    "locale",
+    "icon.svg",
+    "README.md",
+    "CHANGELOG.md",
+    "NOTICE.md",
+    "docs"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "dependencies": {
+    "agentero-ink-dsh-host": "file:./vendor/agentero-ink-dsh-host-0.3.0-ink.8.tgz",
+    "agentero-ink-dsh-library": "file:./vendor/agentero-ink-dsh-library-0.3.0-ink.8.tgz",
+    "agentero-ink-dsh-notes": "file:./vendor/agentero-ink-dsh-notes-0.3.0-ink.8.tgz",
+    "agentero-ink-dsh-pdf": "file:./vendor/agentero-ink-dsh-pdf-0.3.0-ink.8.tgz"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NickeyJin/agentero-ink-dsh.git"
+  },
+  "homepage": "https://github.com/NickeyJin/agentero-ink-dsh#readme",
+  "bugs": {
+    "url": "https://github.com/NickeyJin/agentero-ink-dsh/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "agentero",
+    "pdf",
+    "handwriting",
+    "ink"
+  ]
+}

@@ -1,0 +1,19 @@
+# Agentero PDF Ink 的默认配置。
+#
+# 首次启用时不会写入任何个人路径：文献库默认跟随当前会话的工作区。
+# 安装后请在「设置 → 插件 → Agentero Ink」中选择已有的 Agentero 知识库目录。
+# 如果 Agentero CLI 不在 PATH 中，也请在那里填写 agentero(.exe) 的完整路径。
+- insert:
+    - id: agentero-ink-host
+      name: 'agentero-ink-dsh-host'
+      config:
+        vault: ''
+        followWorkspace: true
+        agenteroBin: 'agentero'
+        recentVaults: []
+    - id: agentero-ink-library
+      name: 'agentero-ink-dsh-library'
+    - id: agentero-ink-notes
+      name: 'agentero-ink-dsh-notes'
+    - id: agentero-ink-pdf
+      name: 'agentero-ink-dsh-pdf'
