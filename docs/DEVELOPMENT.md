@@ -6,9 +6,10 @@
 
 | 路径 | 作用 |
 | --- | --- |
-| `package.json` | DSH bundle 元包清单：名称 `agentero-ink-dsh`、版本、`dsh.bundle.patch`、四个子包依赖 |
+| `package.json` | DSH bundle 元包清单：名称 `agentero-ink-dsh`、版本、`dsh.bundle.patch`、四个内嵌子包与宿主第三方运行依赖。四个子包通过 `bundleDependencies` 随包发布，**不是** Git/URL 子依赖 |
 | `cordis.patch.yml` | 向 DSH 插入 `agentero-ink-host / -library / -notes / -pdf` 四行，默认无个人路径 |
-| `vendor/*.tgz` | 四个子包的已构建包（host/library/notes/pdf），均已打上 `0.3.0-ink.8` 版本号；同时作为 GitHub Release 的附件上传。`package.json` 的四个依赖指向该 Release 的 HTTPS 下载地址（pnpm 安装 Git 仓库时**不会**按仓库目录解析相对的 `file:./vendor/...`，所以不能写相对 file 依赖） |
+| `node_modules/agentero-ink-dsh-{host,library,notes,pdf}/` | 四个已构建子包（已打 `0.3.0-ink.8` 版本号）的**内嵌分发副本**，随 Git 仓库/打包文件一起发布。`package.json` 的 `bundleDependencies` 声明它们，pnpm 安装 Git 仓库时直接使用这些内嵌包，不需要从 npm 或 GitHub Release 下载子包 |
+| `vendor/*.tgz` | 四个子包的压缩归档，留作离线备份与 GitHub Release 附件；不再被 `package.json` 依赖引用 |
 | `locale/*.json`、`icon.svg` | 插件管理器显示的名称/简介/图标 |
 | `docs/` | 安装、设置、使用、排查与开发文档 |
 | `CHANGELOG.md`、`NOTICE.md` | 版本变化、上游来源与许可提示 |
@@ -49,11 +50,18 @@ node tools\pack-bundle.mjs             # 生成 dist\vendor\*.tgz 与 dist\agent
 2. 运行 `node tools/apply-identity.mjs` 与 `node scripts/build-all.mjs`，再运行 `node tools/pack-bundle.mjs` 得到四个 `vendor` 包。
 3. 新建/更新 `github-release/agentero-ink-dsh`：
    - `package.json`、`cordis.patch.yml`、`locale/`、`icon.svg`、`README.md`、文档；
-   - 覆盖 `vendor/` 为新的四个 `.tgz`，同步版本号；把 `package.json` 中四个依赖的 URL 更新为新版本号。
-4. 将分发版推送到本仓库 `main`；为本次版本创建 GitHub Release（例如 tag `v0.3.0-ink.8`），并把四个 `vendor/*.tgz` 作为 Release 附件上传（URL 形如 `https://github.com/NickeyJin/agentero-ink-dsh/releases/download/v0.3.0-ink.8/<文件名>`）。**release 必须先于安装测试存在，否则依赖下载 404。**
+   - 覆盖 `vendor/` 为新的四个 `.tgz`，并把它们解压到 `node_modules/agentero-ink-dsh-{host,library,notes,pdf}/`；同步版本号。
+   - 根 `package.json` 的 `dependencies` 同时包含四个内嵌子包版本和宿主运行所需的第三方包（`@embedpdf/pdfium`、`@pdf-lib/fontkit`、`fflate`、`jpeg-js`、`mermaid`、`pdf-lib`、`tar`、`yaml`），并声明 `bundleDependencies` 为四个子包名。不要写 `file:`、Git 或 URL 形式的子依赖：pnpm 11 的 `blockExoticSubdeps` 会拒绝，且相对 `file:` 会按安装根目录而非包目录解析。
+4. 将分发版推送到本仓库 `main`；为本次版本创建 GitHub Release（例如 tag `v0.3.0-ink.8`），可把四个 `vendor/*.tgz` 作为离线附件上传（不再参与安装）。
 5. 把源码分支（如 `ink`）推送到同一仓库作为源码参考。
 6. 在**全新隔离 profile / 另一台机器**里按 [INSTALL.md](INSTALL.md) 实际走一遍：添加 GitHub 地址 → 重启确认 → 设置 Vault/CLI → 打开 PDF → 手写/撤销/橡皮/数位板平移/导出 → 验证导出 PDF。
 7. 在 GitHub Releases 记录版本号、变更和验证摘要。
+
+### `0.3.0-ink.8` 的 GitHub 直装说明
+
+- 根包已用 `bundleDependencies` 内嵌四个子包，并把宿主第三方依赖放在顶层 `dependencies`。DSH 的「添加插件」输入 `https://github.com/NickeyJin/agentero-ink-dsh` 后，pnpm 会克隆 `main`、读取内嵌子包并从配置的 npm 镜像安装普通第三方依赖。`0.3.0-ink.8` 已在全新 profile 实测安装成功、启动日志出现 `[agentero] plugin loaded`、页面能打开 Agentero 文献/笔记入口。
+- 修改版本或依赖后，先在本地执行 `npm pack --ignore-scripts` 检查 tar 必须包含 `node_modules/agentero-ink-dsh-*`，再提交并推送；更新 `node_modules/agentero-ink-dsh-*` 时要确保版本与根包一致。
+- 如果以后升级 pnpm 或改变打包方式，重新在全新 profile 验证 `dsh plugin add https://github.com/NickeyJin/agentero-ink-dsh`；仅看 GitHub 页面能打开不代表可安装。
 
 ## 本地隔离安装调试（不污染主桌面）
 
