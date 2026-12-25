@@ -1,0 +1,11 @@
+{
+  "extends": "../../tsconfig.client.base.json",
+  "compilerOptions": {
+    "outDir": "lib",
+    "rootDir": "src",
+    "paths": {
+      "@/*": ["./src/client/*"]
+    }
+  },
+  "include": ["src/client"]
+}
