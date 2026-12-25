@@ -41,7 +41,7 @@ node tools\pack-bundle.mjs             # 生成 dist\vendor\*.tgz 与 dist\agent
 ```
 
 - 不要用 `pnpm run build`（pnpm 11 的 `verifyDepsBeforeRun` 在旧 workspace 上可能重装依赖卡住）；直接用 Node 执行脚本。
-- `0.3.0-ink.8` 已知测试情况：四包构建/类型检查 exit0；PDF 包定向测试 48/48 通过；全量 279 tests 中 278 通过，唯一失败是上游旧测试 `host/tests/wave2-host.test.mjs:635`（Windows 下 spawn `.mjs` 桩文件 `spawn EFTYPE`，与本插件改动无关）。
+- `0.3.0-ink.9` 已知测试情况：四包构建/类型检查 exit0；`node scripts/test.mjs` 全量 281 tests 中 280 通过，唯一失败仍是上游旧测试 `host/tests/wave2-host.test.mjs:635`（Windows 下 spawn `.mjs` 桩文件返回 502 而不是 200，与本插件改动无关）。另外在隔离 profile 和测试 Vault 上完成了长草稿真机验收：新增一笔、工具栏保存回执重渲染均不触发整页重绘；撤销/重做、橡皮、150% 缩放和保存后重新打开均正常；墨迹 PUT 成功响应从整份墨迹降为约 275 字节。
 - 版本号出现在 `tools/apply-identity.mjs`、`tools/pack-bundle.mjs`、源码根/四子包 `package.json`、meta 的 `package.json`。发版前应保持一致并更新本仓库 `vendor`。
 
 ## 发布到 GitHub 的流程
